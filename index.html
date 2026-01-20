@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Restaurant Menu</title>
+</head>
+<body>
+  <h2>Welcome to Tasty Food Restaurant</h2>
+  <button onclick="showMenu()">Show Menu</button>
+  <div id="menu"></div>
+  <script>
+    function showMenu() {
+      document.getElementById("menu").innerHTML =
+        "<h3>Menu</h3>" +
+        "<ul>" +
+        "<li>Pizza - ₹250</li>" +
+        "<li>Burger - ₹150</li>" +
+        "<li>Pasta - ₹200</li>" +
+        "<li>Coffee - ₹80</li>" +
+        "</ul>";
+       }
+  </script>
+</body>
+</html>
