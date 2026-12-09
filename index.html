@@ -1,23 +1,116 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Restaurant Menu</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the Tasty Bites restaurant menu and order your favourite food.">
+    <title>Tasty Bites | Restaurant Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-  <h2>Welcome to Tasty Food Restaurant</h2>
-  <button onclick="showMenu()">Show Menu</button>
-  <div id="menu"></div>
-  <script>
-    function showMenu() {
-      document.getElementById("menu").innerHTML =
-        "<h3>Menu</h3>" +
-        "<ul>" +
-        "<li>Pizza - ₹250</li>" +
-        "<li>Burger - ₹150</li>" +
-        "<li>Pasta - ₹200</li>" +
-        "<li>Coffee - ₹80</li>" +
-        "</ul>";
-       }
-  </script>
+
+    <header class="site-header">
+        <a href="#" class="logo">Tasty<span>Bites.</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu-section">Menu</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="cart-toggle" id="cartToggle" type="button">
+            🛒 Cart <span id="cartCount">0</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">FRESH • DELICIOUS • MADE WITH LOVE</p>
+                <h1>Good Food.<br><span>Good Mood.</span></h1>
+                <p class="hero-description">
+                    Discover delicious meals made fresh for you.
+                    Your next favourite dish is just a click away.
+                </p>
+                <a href="#menu-section" class="hero-btn">Explore Menu ↓</a>
+            </div>
+        </section>
+
+        <section class="menu-section" id="menu-section">
+            <div class="section-heading">
+                <p class="eyebrow">OUR MENU</p>
+                <h2>Explore Our Food</h2>
+                <p>Fresh flavours for every craving.</p>
+            </div>
+
+            <div class="menu-controls">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search your favourite food..."
+                    aria-label="Search food"
+                >
+            </div>
+
+            <div class="categories" id="categories">
+                <button class="category-btn active" data-category="All">All</button>
+                <button class="category-btn" data-category="Pizza">Pizza</button>
+                <button class="category-btn" data-category="Burgers">Burgers</button>
+                <button class="category-btn" data-category="Pasta">Pasta</button>
+                <button class="category-btn" data-category="Drinks">Drinks</button>
+            </div>
+
+            <div class="food-grid" id="foodGrid"></div>
+
+            <p class="no-results" id="noResults">
+                No matching food items found.
+            </p>
+        </section>
+
+        <section class="about-section" id="about">
+            <p class="eyebrow">ABOUT US</p>
+            <h2>Made Fresh. Served With Love.</h2>
+            <p>
+                At Tasty Bites, we believe good food brings people together.
+                Explore our menu and enjoy delicious flavours.
+            </p>
+        </section>
+    </main>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button id="closeCart" class="close-btn" aria-label="Close cart">×</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <p id="emptyCart" class="empty-cart">
+            Your cart is empty. Add something delicious!
+        </p>
+
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Amount</span>
+                <strong id="cartTotal">₹0</strong>
+            </div>
+            <button id="clearCart" class="clear-cart-btn" type="button">
+                Clear Cart
+            </button>
+            <p class="demo-note">
+                Demo project only. No real orders or payments are processed.
+            </p>
+        </div>
+    </aside>
+
+    <footer class="site-footer">
+        <p>© 2026 Tasty Bites. Made with ❤️</p>
+        <p>Fresh food, happy moments.</p>
+    </footer>
+
 </body>
 </html>
